@@ -7,6 +7,30 @@ import { CartItem, OrderResult } from "@/types";
 import QuantitySelector from "@/components/QuantitySelector";
 import { X, WhatsApp, AlertTriangle, Check } from "@/components/icons";
 import Link from "next/link";
+import { Product } from "@/types";
+
+function CartItemThumbnail({ product }: { product: Product }) {
+    const [imageError, setImageError] = useState(false);
+
+    return (
+        <div className="w-16 h-16 bg-zinc-100 border border-zinc-200 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-sm relative">
+            {product.image_url && !imageError ? (
+                <img
+                    src={product.image_url}
+                    alt={product.name}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    onError={() => setImageError(true)}
+                    className="w-full h-full object-cover"
+                />
+            ) : (
+                <span className="text-2xl select-none" role="img" aria-label={product.category}>
+                    {product.category === "T-Shirt" ? "👕" : "🧦"}
+                </span>
+            )}
+        </div>
+    );
+}
 
 export default function CartPage() {
     const { cartItems, cartTotal, removeItem, updateQty, syncStock, clearCart } =
@@ -149,17 +173,7 @@ export default function CartPage() {
                 {cartItems.map((ci: CartItem) => (
                     <div key={ci.product.id} className="py-5 flex items-start gap-4">
                         {/* Thumbnail */}
-                        <div className="w-16 h-16 bg-zinc-100 flex-shrink-0 flex items-center justify-center text-2xl overflow-hidden">
-                            {ci.product.image_url ? (
-                                <img
-                                    src={ci.product.image_url}
-                                    alt={ci.product.name}
-                                    className="w-full h-full object-cover"
-                                />
-                            ) : (
-                                ci.product.category === "T-Shirt" ? "👕" : "🧦"
-                            )}
-                        </div>
+                        <CartItemThumbnail product={ci.product} />
 
                         {/* Info */}
                         <div className="flex-1 min-w-0">

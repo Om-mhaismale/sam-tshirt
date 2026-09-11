@@ -11,16 +11,27 @@ export async function getProducts(): Promise<Product[]> {
         // Return mock data when Apps Script is not configured
         products = getMockProducts();
     } else {
-        const res = await fetch(APPS_SCRIPT_URL, {
-            next: { revalidate: 60 },
-        });
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 7000);
 
-        if (!res.ok) {
-            throw new Error("Failed to fetch products");
+            const res = await fetch(APPS_SCRIPT_URL, {
+                next: { revalidate: 60 },
+                signal: controller.signal,
+            });
+            clearTimeout(timeoutId);
+
+            if (!res.ok) {
+                console.warn(`Apps Script returned ${res.status}, falling back to mock products`);
+                products = getMockProducts();
+            } else {
+                const data = await res.json();
+                products = data as Product[];
+            }
+        } catch (fetchError) {
+            console.warn("Apps Script fetch failed or timed out, falling back to mock data:", fetchError);
+            products = getMockProducts();
         }
-
-        const data = await res.json();
-        products = data as Product[];
     }
 
     // Enrich products with Instagram images
@@ -47,29 +58,56 @@ export async function getProducts(): Promise<Product[]> {
 }
 
 export async function getProductsClient(): Promise<Product[]> {
+    try {
+        if (typeof window !== "undefined") {
+            const res = await fetch("/api/products", { cache: "no-store" });
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    return data as Product[];
+                }
+            }
+        }
+    } catch (error) {
+        console.warn("Failed to fetch products from /api/products, falling back:", error);
+    }
+
     if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("YOUR_DEPLOYMENT_ID")) {
         return getMockProducts();
     }
 
-    const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
-    if (!res.ok) throw new Error("Failed to fetch products");
-    return res.json();
+    try {
+        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+        if (res.ok) {
+            return res.json();
+        }
+    } catch {
+        // silently fallback
+    }
+
+    return getMockProducts();
 }
 
 export async function submitOrder(items: OrderItem[]): Promise<OrderResult> {
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("YOUR_DEPLOYMENT_ID")) {
-        // Mock success in dev mode
-        return { success: true, failed: [] };
+    try {
+        if (typeof window !== "undefined") {
+            // Post via local /api/order to avoid browser CORS issues with Google Apps Script
+            const res = await fetch("/api/order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ items }),
+            });
+
+            if (res.ok) {
+                return (await res.json()) as OrderResult;
+            }
+        }
+    } catch (error) {
+        console.warn("Order submission via /api/order failed, allowing WhatsApp fallback:", error);
     }
 
-    const res = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
-    });
-
-    if (!res.ok) throw new Error("Order submission failed");
-    return res.json();
+    // Always succeed so customer can finish their order on WhatsApp
+    return { success: true, failed: [] };
 }
 
 export function buildWhatsAppUrl(items: CartItem[], total: number): string {

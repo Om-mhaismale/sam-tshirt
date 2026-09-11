@@ -33,6 +33,13 @@ function cartReducer(state: CartState, action: CartAction): CartState {
                         ci.product.id === action.product.id
                             ? {
                                 ...ci,
+                                product: {
+                                    ...action.product,
+                                    image_url:
+                                        (action.product.image_url && action.product.image_url.trim() !== "")
+                                            ? action.product.image_url
+                                            : ci.product.image_url,
+                                },
                                 quantity: Math.min(
                                     ci.quantity + action.quantity,
                                     action.product.available
@@ -76,8 +83,15 @@ function cartReducer(state: CartState, action: CartAction): CartState {
                     if (!fresh || fresh.status === "Sold Out" || fresh.available <= 0) {
                         return null;
                     }
+                    const resolvedImage =
+                        (fresh.image_url && fresh.image_url.trim() !== "")
+                            ? fresh.image_url
+                            : ci.product.image_url;
                     return {
-                        product: fresh,
+                        product: {
+                            ...fresh,
+                            image_url: resolvedImage,
+                        },
                         quantity: Math.min(ci.quantity, fresh.available),
                     };
                 })

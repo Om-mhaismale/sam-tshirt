@@ -79,10 +79,30 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
             </button>
 
             {added && (
-                <div className="text-center">
+                <div className="border border-zinc-200 bg-zinc-50 p-3 flex items-center justify-between gap-3 animate-in fade-in duration-200">
+                    <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-12 h-12 bg-white border border-zinc-200 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-sm">
+                            {product.image_url ? (
+                                <img
+                                    src={product.image_url}
+                                    alt={product.name}
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover"
+                                />
+                            ) : (
+                                <span className="text-xl" role="img" aria-label={product.category}>
+                                    {product.category === "T-Shirt" ? "👕" : "🧦"}
+                                </span>
+                            )}
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-xs font-semibold text-black truncate">{product.name}</p>
+                            <p className="text-[11px] text-zinc-500">Added to Cart ({qty})</p>
+                        </div>
+                    </div>
                     <Link
                         href="/cart"
-                        className="text-xs underline text-zinc-500 hover:text-black transition-colors"
+                        className="text-xs font-semibold underline text-black hover:text-zinc-600 transition-colors whitespace-nowrap flex-shrink-0"
                     >
                         View Cart →
                     </Link>
