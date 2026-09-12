@@ -4,6 +4,8 @@ import AddToCartSection from "./AddToCartSection";
 import StatusBadge from "@/components/StatusBadge";
 import Link from "next/link";
 import { ChevronLeft } from "@/components/icons";
+import CarouselSlider from "@/components/CarouselSlider";
+
 
 export const revalidate = 60;
 
@@ -41,37 +43,43 @@ export default async function ProductPage({ params }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
                 {/* Left — Product Image */}
                 <div className="w-full">
-                    <div className="relative w-full aspect-square bg-zinc-100 border border-zinc-200">
-                        {product.image_url ? (
-                            <img
-                                src={product.image_url}
-                                alt={product.name}
-                                className="w-full h-full object-cover"
-                            />
-                        ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-                                <span className="text-8xl">
-                                    {product.category === "T-Shirt" ? "👕" : "🧦"}
-                                </span>
-                                <a
-                                    href={product.instagram_post_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-sm text-zinc-500 hover:text-black underline transition-colors"
-                                >
-                                    View on Instagram
-                                </a>
-                            </div>
-                        )}
+                {/* Image / Carousel */}
+                <div className="relative w-full aspect-square bg-zinc-100 border border-zinc-200 overflow-hidden">
+                    {product.image_urls && product.image_urls.length > 0 ? (
+                        <CarouselSlider
+                            images={product.image_urls}
+                            alt={product.name}
+                        />
+                    ) : product.image_url ? (
+                        <img
+                            src={product.image_url}
+                            alt={product.name}
+                            className="w-full h-full object-cover"
+                        />
+                    ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-4">
+                            <span className="text-8xl">
+                                {product.category === "T-Shirt" ? "👕" : "🧦"}
+                            </span>
+                            <a
+                                href={product.instagram_post_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sm text-zinc-500 hover:text-black underline transition-colors"
+                            >
+                                View on Instagram
+                            </a>
+                        </div>
+                    )}
 
-                        {isSoldOut && (
-                            <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
-                                <span className="text-lg font-bold tracking-[0.3em] uppercase text-zinc-400">
-                                    Sold Out
-                                </span>
-                            </div>
-                        )}
-                    </div>
+                    {isSoldOut && (
+                        <div className="absolute inset-0 bg-white/80 flex items-center justify-center pointer-events-none">
+                            <span className="text-lg font-bold tracking-[0.3em] uppercase text-zinc-400">
+                                Sold Out
+                            </span>
+                        </div>
+                    )}
+                </div>
 
                     {/* Instagram link */}
                     {product.instagram_post_url && (

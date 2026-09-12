@@ -5,6 +5,8 @@ export interface Product {
   price: number;
   category: string;
   image_url?: string;
+  /** All images for carousel posts; single-image posts have 1 entry; undefined if no Instagram image */
+  image_urls?: string[];
   instagram_post_url: string;
   total_stock: number;
   sold_qty: number;

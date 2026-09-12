@@ -41,10 +41,16 @@ export async function getProducts(): Promise<Product[]> {
             if (product.instagram_post_url) {
                 // Normalize URL for comparison
                 const normalizedUrl = product.instagram_post_url.replace(/\/$/, "");
-                const imageUrl = instagramMap[normalizedUrl];
+                const imageUrls = instagramMap[normalizedUrl];
 
-                if (imageUrl) {
-                    return { ...product, image_url: imageUrl };
+                if (imageUrls && imageUrls.length > 0) {
+                    return {
+                        ...product,
+                        // image_url keeps the first photo (used by ProductCard thumbnail & cart preview)
+                        image_url: imageUrls[0],
+                        // image_urls carries all photos for the carousel slider
+                        image_urls: imageUrls,
+                    };
                 }
             }
             return product;
