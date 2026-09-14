@@ -11,7 +11,7 @@ export default function Navbar() {
     const { itemCount } = useCart();
 
     return (
-        <header className="sticky top-0 z-50 pt-3 sm:pt-4 px-3 sm:px-6 w-full pointer-events-none transition-all duration-300">
+        <header className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-3 sm:px-6 w-full pointer-events-none transition-all duration-300">
             <nav className="pointer-events-auto max-w-5xl mx-auto h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between rounded-full bg-[#0A0A0A]/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)]">
                 {/* Logo / Shop name */}
                 <Link

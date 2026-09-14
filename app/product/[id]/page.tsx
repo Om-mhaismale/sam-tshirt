@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: Props) {
     const isSoldOut = product.status === "Sold Out";
 
     return (
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-12">
             {/* Back link */}
             <Link
                 href="/"

@@ -103,7 +103,7 @@ export default function CarouselSlider({
         className="
           absolute left-2 top-1/2 -translate-y-1/2 z-10
           w-8 h-8 flex items-center justify-center
-          bg-white/80 hover:bg-white
+          bg-white/20 hover:bg-white/50
           border border-zinc-200 hover:border-black
           transition-all duration-150
           shadow-sm
@@ -130,7 +130,7 @@ export default function CarouselSlider({
         className="
           absolute right-2 top-1/2 -translate-y-1/2 z-10
           w-8 h-8 flex items-center justify-center
-          bg-white/80 hover:bg-white
+          bg-white/20 hover:bg-white/50
           border border-zinc-200 hover:border-black
           transition-all duration-150
           shadow-sm
@@ -168,10 +168,9 @@ export default function CarouselSlider({
             onClick={() => setCurrent(i)}
             className={`
               rounded-full transition-all duration-200
-              ${
-                i === current
-                  ? "w-2.5 h-2.5 bg-black"
-                  : "w-2 h-2 bg-black/30 hover:bg-black/60"
+              ${i === current
+                ? "w-2.5 h-2.5 bg-black"
+                : "w-2 h-2 bg-black/30 hover:bg-black/60"
               }
             `}
           />

@@ -142,7 +142,7 @@ export default function CartPage() {
     }
 
     return (
-        <main className="max-w-2xl mx-auto px-4 py-12">
+        <main className="max-w-2xl mx-auto px-4 pt-28 pb-12">
             <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
                 <h1 className="text-2xl font-black tracking-tight text-white">Your Bag</h1>
                 <span className="text-xs font-medium uppercase tracking-wider text-[#CCFF00]">

@@ -28,7 +28,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_18%,black_35%,transparent_85%)]" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-8 sm:pb-12 relative z-10">
         {/* Compact sleek landing section */}
         <CompactHero inStockCount={inStock} />
 
