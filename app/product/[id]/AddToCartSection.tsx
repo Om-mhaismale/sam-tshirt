@@ -29,11 +29,11 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
             <div className="space-y-3">
                 <button
                     disabled
-                    className="w-full py-4 border border-zinc-200 text-zinc-400 text-sm font-semibold tracking-widest uppercase cursor-not-allowed"
+                    className="w-full py-4 border border-white/10 text-neutral-500 text-sm font-semibold tracking-widest uppercase cursor-not-allowed bg-[#121212]"
                 >
                     Sold Out
                 </button>
-                <p className="text-xs text-zinc-400 text-center">
+                <p className="text-xs text-neutral-400 text-center">
                     Check back later or{" "}
                     <a
                         href={`https://wa.me/919082725395?text=${encodeURIComponent(
@@ -41,7 +41,7 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline hover:text-black transition-colors"
+                        className="underline text-[#CCFF00] hover:text-white transition-colors"
                     >
                         message us on WhatsApp
                     </a>{" "}
@@ -55,19 +55,20 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
         <div className="space-y-4">
             <div className="flex items-center gap-4">
                 <QuantitySelector value={qty} max={product.available} onChange={setQty} />
-                <span className="text-xs text-zinc-400">
+                <span className="text-xs text-neutral-400">
                     {product.available <= 3
-                        ? `Only ${product.available} left!`
+                        ? `Only ${product.available} left in stock!`
                         : `Max ${product.available}`}
                 </span>
             </div>
 
             <button
                 onClick={handleAdd}
-                className={`w-full py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 ${added
-                        ? "bg-white border border-black text-black"
-                        : "bg-black text-white hover:bg-zinc-800"
-                    }`}
+                className={`w-full py-4 text-sm font-black tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 shadow-lg ${
+                    added
+                        ? "bg-white text-black"
+                        : "bg-[#CCFF00] hover:bg-white text-[#0A0A0A] shadow-[0_0_20px_rgba(204,255,0,0.2)]"
+                }`}
             >
                 {added ? (
                     <>
@@ -79,9 +80,9 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
             </button>
 
             {added && (
-                <div className="border border-zinc-200 bg-zinc-50 p-3 flex items-center justify-between gap-3 animate-in fade-in duration-200">
+                <div className="border border-white/10 bg-[#141414] p-3 flex items-center justify-between gap-3 animate-in fade-in duration-200 rounded-sm">
                     <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-12 h-12 bg-white border border-zinc-200 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-sm">
+                        <div className="w-12 h-12 bg-[#1b1b1f] border border-white/10 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-sm">
                             {product.image_url ? (
                                 <img
                                     src={product.image_url}
@@ -96,13 +97,13 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
                             )}
                         </div>
                         <div className="min-w-0">
-                            <p className="text-xs font-semibold text-black truncate">{product.name}</p>
-                            <p className="text-[11px] text-zinc-500">Added to Cart ({qty})</p>
+                            <p className="text-xs font-semibold text-white truncate">{product.name}</p>
+                            <p className="text-[11px] text-[#CCFF00]">Added to Cart ({qty})</p>
                         </div>
                     </div>
                     <Link
                         href="/cart"
-                        className="text-xs font-semibold underline text-black hover:text-zinc-600 transition-colors whitespace-nowrap flex-shrink-0"
+                        className="text-xs font-bold uppercase tracking-wider text-white hover:text-[#CCFF00] transition-colors whitespace-nowrap flex-shrink-0"
                     >
                         View Cart →
                     </Link>

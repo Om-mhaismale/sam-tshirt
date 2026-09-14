@@ -8,7 +8,7 @@ const shopName =
 
 export const metadata: Metadata = {
   title: {
-    default: shopName,
+    default: `${shopName} — Minimal Drops. Maximum Edge.`,
     template: `%s | ${shopName}`,
   },
   description:
@@ -25,23 +25,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className="dark scroll-smooth">
+      <body className="bg-[#0A0A0A] text-[#FAFAFA] min-h-screen flex flex-col selection:bg-[#CCFF00] selection:text-black">
         <CartProvider>
           <Navbar />
-          {children}
-          <footer className="border-t border-zinc-200 mt-16 py-8 text-center">
-            <p className="text-xs text-zinc-400 tracking-widest uppercase">
+          <div className="flex-1">{children}</div>
+          <footer className="border-t border-white/10 mt-20 py-10 bg-[#0A0A0A] text-center">
+            <p className="text-xs text-neutral-400 tracking-widest uppercase font-semibold">
               {shopName} — All orders via WhatsApp
             </p>
-            <a
-              href="https://www.instagram.com/i.got.some.cooltshirts/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-zinc-400 hover:text-black transition-colors mt-1 inline-block"
-            >
-              @i.got.some.cooltshirts
-            </a>
+            <div className="flex items-center justify-center gap-4 mt-3">
+              <a
+                href={process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || "https://www.instagram.com/i.got.some.cooltshirts/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-neutral-400 hover:text-[#CCFF00] transition-colors"
+              >
+                @i.got.some.cooltshirts
+              </a>
+              <span className="text-neutral-600">·</span>
+              <span className="text-xs text-neutral-500 tracking-wider">
+                Est. 2024
+              </span>
+            </div>
           </footer>
         </CartProvider>
       </body>

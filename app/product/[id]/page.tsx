@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ChevronLeft } from "@/components/icons";
 import CarouselSlider from "@/components/CarouselSlider";
 
-
 export const revalidate = 60;
 
 export async function generateStaticParams() {
@@ -28,13 +27,13 @@ export default async function ProductPage({ params }: Props) {
     const isSoldOut = product.status === "Sold Out";
 
     return (
-        <main className="max-w-5xl mx-auto px-4 py-10">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
             {/* Back link */}
             <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-black transition-colors mb-8 group"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-neutral-400 hover:text-[#CCFF00] transition-colors mb-8 group"
             >
-                <span className="group-hover:-translate-x-0.5 transition-transform">
+                <span className="group-hover:-translate-x-1 transition-transform">
                     <ChevronLeft size={14} />
                 </span>
                 Back to catalog
@@ -43,43 +42,38 @@ export default async function ProductPage({ params }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
                 {/* Left — Product Image */}
                 <div className="w-full">
-                {/* Image / Carousel */}
-                <div className="relative w-full aspect-square bg-zinc-100 border border-zinc-200 overflow-hidden">
-                    {product.image_urls && product.image_urls.length > 0 ? (
-                        <CarouselSlider
-                            images={product.image_urls}
-                            alt={product.name}
-                        />
-                    ) : product.image_url ? (
-                        <img
-                            src={product.image_url}
-                            alt={product.name}
-                            className="w-full h-full object-cover"
-                        />
-                    ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-                            <span className="text-8xl">
-                                {product.category === "T-Shirt" ? "👕" : "🧦"}
-                            </span>
-                            <a
-                                href={product.instagram_post_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-sm text-zinc-500 hover:text-black underline transition-colors"
-                            >
-                                View on Instagram
-                            </a>
-                        </div>
-                    )}
+                    {/* Image / Carousel */}
+                    <div className="relative w-full aspect-square bg-[#141414] border border-white/10 rounded-sm overflow-hidden shadow-xl">
+                        {product.image_urls && product.image_urls.length > 0 ? (
+                            <CarouselSlider
+                                images={product.image_urls}
+                                alt={product.name}
+                            />
+                        ) : product.image_url ? (
+                            <img
+                                src={product.image_url}
+                                alt={product.name}
+                                className="w-full h-full object-cover"
+                            />
+                        ) : (
+                            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-neutral-900">
+                                <span className="text-7xl select-none">
+                                    {product.category === "T-Shirt" ? "👕" : "🧦"}
+                                </span>
+                                <span className="text-xs uppercase tracking-widest text-neutral-500">
+                                    {product.category}
+                                </span>
+                            </div>
+                        )}
 
-                    {isSoldOut && (
-                        <div className="absolute inset-0 bg-white/80 flex items-center justify-center pointer-events-none">
-                            <span className="text-lg font-bold tracking-[0.3em] uppercase text-zinc-400">
-                                Sold Out
-                            </span>
-                        </div>
-                    )}
-                </div>
+                        {isSoldOut && (
+                            <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
+                                <span className="text-base font-black tracking-[0.3em] uppercase text-neutral-300 border border-white/20 px-4 py-2 bg-black/70">
+                                    Sold Out
+                                </span>
+                            </div>
+                        )}
+                    </div>
 
                     {/* Instagram link */}
                     {product.instagram_post_url && (
@@ -87,7 +81,7 @@ export default async function ProductPage({ params }: Props) {
                             href={product.instagram_post_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 mt-4 text-xs text-zinc-500 hover:text-black transition-colors"
+                            className="inline-flex items-center gap-2 mt-4 text-xs font-medium text-neutral-400 hover:text-[#CCFF00] transition-colors"
                         >
                             <svg
                                 width="16"
@@ -110,41 +104,44 @@ export default async function ProductPage({ params }: Props) {
                 {/* Right — Product info */}
                 <div className="flex flex-col">
                     {/* Category */}
-                    <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-400 mb-3">
+                    <p className="text-[11px] tracking-[0.3em] uppercase text-[#CCFF00] font-bold mb-3">
                         {product.category}
                     </p>
 
                     {/* Name + badge */}
                     <div className="flex items-start justify-between gap-4 mb-4">
-                        <h1 className="text-2xl font-light leading-tight">{product.name}</h1>
+                        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
+                            {product.name}
+                        </h1>
                         <StatusBadge status={product.status} className="flex-shrink-0 mt-1" />
                     </div>
 
                     {/* Price */}
-                    <p className="text-3xl font-semibold mb-6">
+                    <p className="text-3xl font-black text-white mb-6">
                         ₹{product.price.toLocaleString("en-IN")}
                     </p>
 
                     {/* Description */}
-                    <p className="text-sm text-zinc-600 leading-relaxed mb-6 border-t border-b border-zinc-100 py-5">
+                    <p className="text-sm text-neutral-400 leading-relaxed mb-6 border-t border-b border-white/10 py-5">
                         {product.description}
                     </p>
 
                     {/* Stock info */}
-                    <p className="text-xs text-zinc-400 mb-6">
+                    <p className="text-xs text-neutral-400 mb-6">
                         {isSoldOut
                             ? "This item is currently sold out."
-                            : `${product.available} unit${product.available === 1 ? "" : "s"} available`}
+                            : `${product.available} unit${product.available === 1 ? "" : "s"} available in stock`}
                     </p>
 
                     {/* Add to cart — client island */}
                     <AddToCartSection product={product} />
 
                     {/* Footer note */}
-                    <p className="text-xs text-zinc-400 mt-6 leading-relaxed">
-                        No checkout here — once you place your order, we'll confirm,
-                        discuss delivery, and sort any discounts over WhatsApp.
-                    </p>
+                    <div className="mt-8 p-4 rounded-sm bg-[#121212] border border-white/5">
+                        <p className="text-xs text-neutral-400 leading-relaxed">
+                            <strong className="text-neutral-200">How ordering works:</strong> No complicated forms. Add to cart, proceed to WhatsApp, and we'll confirm your size, payment, and fast courier dispatch directly with you.
+                        </p>
+                    </div>
                 </div>
             </div>
         </main>

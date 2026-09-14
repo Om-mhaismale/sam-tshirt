@@ -31,12 +31,13 @@ export default function ProductCard({ product }: ProductCardProps) {
     return (
         <Link
             href={`/product/${product.id}`}
-            className={`group block relative border border-zinc-200 hover:border-black transition-all duration-300 ${isSoldOut ? "pointer-events-none" : ""
-                }`}
+            className={`group block relative bg-[#121212] border border-white/10 hover:border-[#CCFF00]/80 transition-all duration-300 rounded-sm overflow-hidden flex flex-col justify-between hover:shadow-[0_0_24px_rgba(204,255,0,0.14)] ${
+                isSoldOut ? "opacity-60 cursor-not-allowed" : ""
+            }`}
             tabIndex={isSoldOut ? -1 : 0}
         >
             {/* Image area */}
-            <div className="relative w-full aspect-square overflow-hidden bg-zinc-100">
+            <div className="relative w-full aspect-square overflow-hidden bg-[#18181b]">
                 {hasValidImage ? (
                     <img
                         src={product.image_url}
@@ -47,26 +48,29 @@ export default function ProductCard({ product }: ProductCardProps) {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                 ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-100 to-zinc-200 group-hover:from-zinc-200 group-hover:to-zinc-300 transition-all duration-500">
-                        <span className="text-6xl font-extralight text-zinc-300 select-none group-hover:scale-110 transition-transform duration-500">
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-neutral-900 group-hover:bg-neutral-800 transition-colors duration-300">
+                        <span className="text-5xl select-none group-hover:scale-110 transition-transform duration-300">
                             {product.category === "T-Shirt" ? "👕" : "🧦"}
+                        </span>
+                        <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-500 mt-2">
+                            {product.category}
                         </span>
                     </div>
                 )}
 
                 {/* Sold-out overlay */}
                 {isSoldOut && (
-                    <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
-                        <span className="text-xs font-bold tracking-[0.3em] uppercase text-zinc-400">
+                    <div className="absolute inset-0 bg-[#0A0A0A]/85 backdrop-blur-[2px] flex items-center justify-center z-10">
+                        <span className="text-xs font-bold tracking-[0.3em] uppercase text-neutral-400 border border-white/20 px-3 py-1 bg-black/60">
                             Sold Out
                         </span>
                     </div>
                 )}
 
                 {/* Available indicator — last few */}
-                {!isSoldOut && product.available <= 3 && (
-                    <div className="absolute top-2 left-2 z-10">
-                        <span className="text-[10px] font-semibold tracking-wider uppercase bg-black text-white px-2 py-0.5">
+                {!isSoldOut && product.available > 0 && product.available <= 3 && (
+                    <div className="absolute top-2.5 left-2.5 z-10">
+                        <span className="text-[10px] font-black tracking-wider uppercase bg-[#CCFF00] text-[#0A0A0A] px-2 py-0.5 shadow-sm">
                             Only {product.available} left
                         </span>
                     </div>
@@ -74,21 +78,22 @@ export default function ProductCard({ product }: ProductCardProps) {
 
                 {/* Quick Add to Cart button on hover */}
                 {!isSoldOut && (
-                    <div className="absolute inset-x-2 bottom-2 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
+                    <div className="absolute inset-x-2.5 bottom-2.5 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 translate-y-2 group-hover:translate-y-0">
                         <button
                             type="button"
                             onClick={handleQuickAdd}
-                            className={`w-full py-2.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-md transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm ${added
-                                ? "bg-white text-black border border-black"
-                                : "bg-black/90 hover:bg-black text-white"
+                            className={`w-full py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-200 flex items-center justify-center gap-1.5 shadow-md ${
+                                added
+                                    ? "bg-white text-black"
+                                    : "bg-[#CCFF00] hover:bg-white text-[#0A0A0A]"
                             }`}
                         >
                             {added ? (
                                 <>
-                                    <Check size={14} /> Added
+                                    <Check size={14} /> Added to Bag
                                 </>
                             ) : (
-                                "Add to Cart"
+                                "Quick Add"
                             )}
                         </button>
                     </div>
@@ -96,30 +101,40 @@ export default function ProductCard({ product }: ProductCardProps) {
             </div>
 
             {/* Info */}
-            <div className="p-4 space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                    <h3
-                        className={`text-sm font-medium leading-snug ${isSoldOut ? "text-zinc-400" : "text-black"
+            <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+                <div>
+                    <div className="flex items-start justify-between gap-2 mb-1.5">
+                        <h3
+                            className={`text-sm font-semibold tracking-tight leading-snug transition-colors group-hover:text-[#CCFF00] ${
+                                isSoldOut ? "text-neutral-500" : "text-white"
                             }`}
-                    >
-                        {product.name}
-                    </h3>
-                    <StatusBadge status={product.status} />
+                        >
+                            {product.name}
+                        </h3>
+                        <StatusBadge status={product.status} />
+                    </div>
+                    <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
+                        {product.description}
+                    </p>
                 </div>
-                <p className="text-xs text-zinc-500 line-clamp-2">
-                    {product.description}
-                </p>
-                <p
-                    className={`text-base font-semibold ${isSoldOut ? "text-zinc-400" : "text-black"
+
+                <div className="pt-2 flex items-center justify-between border-t border-white/5">
+                    <p
+                        className={`text-base font-black tracking-tight ${
+                            isSoldOut ? "text-neutral-500" : "text-white"
                         }`}
-                >
-                    ₹{product.price.toLocaleString("en-IN")}
-                </p>
+                    >
+                        ₹{product.price.toLocaleString("en-IN")}
+                    </p>
+                    <span className="text-[10px] uppercase tracking-widest text-neutral-500 group-hover:text-[#CCFF00] transition-colors">
+                        View &rarr;
+                    </span>
+                </div>
             </div>
 
-            {/* Hover reveal bar */}
+            {/* Bottom accent border indicator */}
             {!isSoldOut && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-black scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                <div className="h-[2px] w-full bg-[#CCFF00] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
             )}
         </Link>
     );
